@@ -1,4 +1,6 @@
-"""Точки входа, которые не видны Vulture при обходе src."""
+"""Имена, использование которых Vulture не видит в коде проекта."""
+
+from unittest.mock import Mock
 
 from ru.hse.OperationException import OperationException
 from ru.hse.OperationResponse import OperationResponse
@@ -14,6 +16,9 @@ ApiClient.ping
 # Публичное строковое представление ответа при обработке исключения.
 # OperationResponse.to_result_string вызывается из OperationException.
 OperationException.to_result_string
+
+# Моки читают side_effect при вызове и возвращают ответы из списка.
+Mock.side_effect
 
 # Именованные экземпляры ответов соответствуют публичным константам из JAR.
 # Остальные экземпляры используются напрямую в src, для них исключений нет.

@@ -1,45 +1,123 @@
-# Локальные наблюдения
+# ДЗ6 · Локальная проверка после исправлений
 
-## Проверка Python
+Python 3.12.9, JDK 25. Домашние пути сокращены.
 
-На исходном проекте из задания:
+## 1. Black
 
-```text
-$ python -m py_compile src/ru/hse/client/AccountManager.py
-Sorry: IndentationError: unindent does not match any outer indentation level (AccountManager.py, line 117)
-```
+    $ black --check --diff src
+    All done! ✨ 🍰 ✨
+    11 files would be left unchanged.
 
-После исправлений:
+Код завершения: **0**.
 
-```text
-$ python -m compileall -q src tests scripts vulture_whitelist.py
-```
+## 2. Flake8
 
-Код завершения 0. Этот запуск проверяет синтаксис Python.
+    $ flake8 --extend-ignore=CCR001 src
 
-## Тесты без HTTP-сервера
+Код завершения: **0**.
 
-```text
-........................................................................ [ 98%]
-.                                                                        [100%]
-73 passed in 0.24s
-```
+## 3. Когнитивная сложность
 
-Это дополнительная проверка в доступной среде с pytest 9.2.0 и requests 2.34.2. Из прогона исключены два системных теста. Для отсутствующего `javaobj` использован временный импорт, который завершил бы тест ошибкой при вызове декодирования. Во время прогона вызовов не было. Файлы временной подстановки в проект не входят.
+    $ flake8 --select=CCR001 --max-cognitive-complexity=7 src
 
-## Сессия на новой базе Java
+Код завершения: **0**.
 
-С помощью выданного JAR и временной базы напрямую вызваны регистрация, выход и повторный вход. Регистрация завершилась успешно с номером сессии 0, повторный вход выдал 1. Начало фактического вывода ответов:
+## 4. Pyrefly
 
-```text
-REGISTER 0 0|2|rO0ABXNy…
-LOGIN 1 0|2|rO0ABXNy…
-```
+    $ pyrefly check --config pyrefly.toml --python-interpreter-path .venv/bin/python --min-severity warn
+     INFO Checking project configured at `pyrefly.toml`
+     INFO 0 errors
 
-Проверка подтвердила выдачу Java Long на стороне сервера. Для системных HTTP-тестов нужно запустить сервер с открытым портом. В текущей среде попытка привязки порта завершилась ошибкой:
+Код завершения: **0**.
 
-```text
-java.net.SocketException: Operation not permitted
-```
+## 5а. Vulture · src
 
-Сетевые ограничения также остановили установку закреплённых анализаторов и обращение `gh` к GitHub API. Локальный вывод выше не является отчётом из GitHub Actions.
+    $ vulture src vulture_whitelist.py
+
+Код завершения: **0**.
+
+## 5б. Vulture · src и tests
+
+    $ vulture src tests vulture_whitelist.py
+
+Код завершения: **0**.
+
+## 6а. Bandit · src
+
+    $ bandit -r src
+    [main]      INFO    profile include tests: None
+    [main]      INFO    profile exclude tests: None
+    [main]      INFO    cli include tests: None
+    [main]      INFO    cli exclude tests: None
+    [main]      INFO    running on Python 3.12.9
+    Run started:2026-12-09 17:54:55.916610
+
+    Test results:
+        No issues identified.
+
+    Code scanned:
+        Total lines of code: 539
+        Total lines skipped (#nosec): 0
+        Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
+
+    Run metrics:
+        Total issues (by severity):
+                Undefined: 0
+                Low: 0
+                Medium: 0
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 0
+                Medium: 0
+                High: 0
+    Files skipped (0):
+
+Код завершения: **0**.
+
+## 6б. Bandit · tests
+
+    $ bandit -r tests -c bandit-tests.yaml
+    [main]      INFO    profile include tests: None
+    [main]      INFO    profile exclude tests: None
+    [main]      INFO    cli include tests: None
+    [main]      INFO    cli exclude tests: None
+    [main]      INFO    using config: bandit-tests.yaml
+    [main]      INFO    running on Python 3.12.9
+    Run started:2026-12-09 17:54:56.005834
+
+    Test results:
+        No issues identified.
+
+    Code scanned:
+        Total lines of code: 937
+        Total lines skipped (#nosec): 0
+        Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 6
+
+    Run metrics:
+        Total issues (by severity):
+                Undefined: 0
+                Low: 0
+                Medium: 0
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 0
+                Medium: 0
+                High: 0
+    Files skipped (0):
+
+Код завершения: **0**.
+
+## 7. Pytest
+
+    $ .venv/bin/python -m pytest -q
+    ........................................................................ [ 96%]
+    ...                                                                      [100%]
+    75 passed in 5.52s
+
+Код завершения: **0**.
+
+## Итог
+
+Все проверки пройдены.

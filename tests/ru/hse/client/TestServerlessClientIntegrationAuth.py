@@ -138,11 +138,10 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_not_logged_local(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = SAMPLE_PASSWORD
         session_id = 1
         client = Client(self.auth_source, self.data_source)
-        a = Account(correct_login)  # white box :(
-        a.activeSession = session_id
+        a = Account(correct_login)
+        a.active_session = session_id
         a.init_data_storage(self.data_source)
 
         # act
@@ -154,6 +153,7 @@ class TestServerlessClientIntegrationAuth:
         assert exc is not None, "not logged logout is not resulted by non-empty exeption"
         assert exc.response is not None, "not logged logout causes null response"
         assert exc.response.code == OperationResponse.NOT_LOGGED, "not logged logout causes non NOT LOGGER return code"
+        self.auth_source.logout.assert_not_called()
 
     def test_client_logout_logged_success(self):
         # arrange
