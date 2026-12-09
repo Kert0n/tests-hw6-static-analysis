@@ -11,16 +11,17 @@ import pytest
 from ru.hse.client.Client import Client
 
 
-def _wait_port(process: Popen, port: int, timeout: float = 12.0) -> None:
+def _wait_for_server(process: Popen, log_path: Path, port: int) -> None:
+    # Javalin открывает порт до регистрации маршрутов.
+    ready = f"Server is running on http://localhost:{port}"
+    timeout = 15
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"Java server exited with status {process.returncode}")
-        try:
-            with socket.create_connection(("127.0.0.1", port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
+        if ready in log_path.read_text(encoding="utf-8", errors="replace"):
+            return
+        time.sleep(0.1)
     raise RuntimeError(f"Java server did not start on port {port} within {timeout}s")
 
 
@@ -64,10 +65,11 @@ def server_url(tmp_path_factory):
             text=True,
         ) as process:
             try:
-                _wait_port(process, port)
+                _wait_for_server(process, log_path, port)
                 yield f"http://127.0.0.1:{port}"
             except RuntimeError as error:
-                pytest.fail(f"{error}\n{log_path.read_text(encoding='utf-8')}")
+                log_output = log_path.read_text(encoding="utf-8", errors="replace")
+                pytest.fail(f"{error}\n{log_output}")
             finally:
                 _stop_server(process)
 
