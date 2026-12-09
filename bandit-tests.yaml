@@ -1,0 +1,10 @@
+# Эти assert проверяют ожидаемое поведение через pytest.
+# Проверка защитных assert в src остаётся включённой.
+assert_used:
+  skips:
+    - '*tests/ru/hse/client/TestApiClient.py'
+    - '*tests/ru/hse/client/TestServerClientSystem.py'
+    - '*tests/ru/hse/client/TestServerlessAccountManagerAuth.py'
+    - '*tests/ru/hse/client/TestServerlessAccountModuleData.py'
+    - '*tests/ru/hse/client/TestServerlessClientIntegrationAuth.py'
+    - '*tests/ru/hse/client/TestServerlessClientIntegrationData.py'

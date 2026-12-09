@@ -2,24 +2,40 @@ import pytest
 from unittest import mock
 
 from ru.hse.OperationException import OperationException
-from ru.hse.Account import Account
 from ru.hse.client.AccountManager import AccountManager
 from ru.hse.IAccountDataSource import IAccountDataSource
 from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.OperationResponse import OperationResponse
 
 
+# Это значение используется только в моках, реальные учётные данные не нужны.
+SAMPLE_PASSWORD = "somePassword"  # nosec B105
+
 class TestServerlessAccountManagerAuth:
     def setup_method(self):
         self.data_source = mock.create_autospec(IAccountDataSource)
         self.auth_source = mock.create_autospec(IAuthorizationSource)
 
+    def test_register_and_logout_first_session(self):
+        login = "first_account"
+        self.auth_source.register.return_value = OperationResponse(
+            OperationResponse.SUCCEED, 0
+        )
+        self.auth_source.logout.return_value = OperationResponse(OperationResponse.SUCCEED)
+        manager = AccountManager(self.auth_source, self.data_source)
+
+        account = manager.register(login, SAMPLE_PASSWORD)
+
+        assert account is not None
+        assert account.get_active_session() == 0
+        assert manager.logout(account)
+        self.auth_source.logout.assert_called_once_with(login, 0)
+        assert manager.get_exceptions() == []
+
     def test_login_success(self):
         #arrange
         correct_login = "user"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(
-            correct_password)  # Предположим, что метод существует в классе или импортирован
+        correct_password = SAMPLE_PASSWORD
         correct_session = 1
 
         #record
@@ -39,9 +55,8 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_invalid_credentials(self):
         #arrange
         correct_login = "user"
-        incorrect_password = "wrongPassword"  # Исправлено: должно отличаться от корректного пароля в коде Java (в оригинале оба были somePassword)
-        encodedIncorrect = AccountManager.get_encoded_password(incorrect_password) if hasattr(AccountManager,
-                                                                                              'get_encoded_password') else ""
+        # Намеренно неверное значение для мока.
+        incorrect_password = "wrongPassword"  # nosec B105
 
         #record
         self.auth_source.login.return_value = OperationResponse(OperationResponse.NO_USER_INCORRECT_PASSWORD, None)
@@ -72,8 +87,7 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_remote(self):
         #arrange
         correct_login = "user"
-        incorrect_password = "somePassword"
-        encodedIncorrect = "mocked_encoded"
+        incorrect_password = SAMPLE_PASSWORD
         correct_session = 1
 
         #record
@@ -97,8 +111,7 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_local(self):
         #arrange
         correct_login = "user"
-        incorrect_password = "somePassword"
-        encodedIncorrect = "mocked_encoded"
+        incorrect_password = SAMPLE_PASSWORD
         correct_session = 1
 
         #record
@@ -129,8 +142,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_success(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         correct_session = 1
 
         # record
@@ -153,8 +165,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_remote(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         correct_session = 1
 
         # record
@@ -181,8 +192,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_local(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         correct_session = 1
 
         # record
@@ -209,8 +219,6 @@ class TestServerlessAccountManagerAuth:
 
     def test_account_manager_init_null_argument_first(self):
         # arrange
-        manager = None
-        data_source = "some_data_source"  # Предполагаем, что dataSource передается как параметр в Java-версии
 
         # act
         with pytest.raises(OperationException) as excinfo:
@@ -314,11 +322,9 @@ class TestServerlessAccountManagerAuth:
     def test_logout_incorrect_session(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         correct_session = 1
         incorrect_session = 9
-        delta_correct_deposit = 100.0
 
         # record
         self.auth_source.login.return_value = OperationResponse(OperationResponse.SUCCEED, correct_session)

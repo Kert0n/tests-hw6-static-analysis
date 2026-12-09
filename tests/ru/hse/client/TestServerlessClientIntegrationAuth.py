@@ -10,6 +10,9 @@ from ru.hse.client.Client import Client
 from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.IAccountDataSource import IAccountDataSource
 
+# Это значение используется только в моках, реальные учётные данные не нужны.
+SAMPLE_PASSWORD = "somePassword"  # nosec B105
+
 class TestServerlessClientIntegrationAuth:
     def setup_method(self):
         self.data_source = mock.create_autospec(IAccountDataSource)
@@ -19,8 +22,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_correct_success(self):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
@@ -44,8 +46,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_exceptions(self, exception_code):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
@@ -64,8 +65,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_login_correct_success(self):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
@@ -88,8 +88,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_login_already_logged(self):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
@@ -114,8 +113,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_not_logged_remote(self):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
@@ -140,8 +138,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_not_logged_local(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
         client = Client(self.auth_source, self.data_source)
         a = Account(correct_login)  # white box :(
@@ -161,8 +158,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_logged_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         # record
@@ -186,8 +182,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         # record
@@ -210,8 +205,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_double_logout_logged_success(self):
         #arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
-        encoded_password = AccountManager.get_encoded_password(correct_password)  # Предположим, что метод get_encoded_password имитирован или существует в классе (используется как есть)
+        correct_password = SAMPLE_PASSWORD
         session_id = 1
 
         #record
