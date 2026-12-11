@@ -5,12 +5,11 @@ from unittest import mock
 from ru.hse.OperationException import OperationException
 from ru.hse.Account import Account
 from ru.hse.OperationResponse import OperationResponse
-from ru.hse.client.AccountManager import AccountManager
 from ru.hse.client.Client import Client
 from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.IAccountDataSource import IAccountDataSource
 
-# Это значение используется только в моках, реальные учётные данные не нужны.
+# Тестовый пароль для моков, не реальный секрет.
 SAMPLE_PASSWORD = "somePassword"  # nosec B105
 
 class TestServerlessClientIntegrationAuth:

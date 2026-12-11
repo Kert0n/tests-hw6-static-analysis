@@ -1,5 +1,5 @@
-# Эти assert проверяют ожидаемое поведение через pytest.
-# Проверка защитных assert в src остаётся включённой.
+# В pytest assert проверяет ожидаемый результат тестов.
+# Для src правило B101 остаётся включённым.
 assert_used:
   skips:
     - '*tests/ru/hse/client/TestApiClient.py'

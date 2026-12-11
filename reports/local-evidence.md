@@ -45,32 +45,32 @@ Python 3.12.9, JDK 25. Домашние пути сокращены.
 ## 6а. Bandit · src
 
     $ bandit -r src
-    [main]      INFO    profile include tests: None
-    [main]      INFO    profile exclude tests: None
-    [main]      INFO    cli include tests: None
-    [main]      INFO    cli exclude tests: None
-    [main]      INFO    running on Python 3.12.9
-    Run started:2026-12-09 17:59:17.248927
-
+    [main]    INFO    profile include tests: None
+    [main]    INFO    profile exclude tests: None
+    [main]    INFO    cli include tests: None
+    [main]    INFO    cli exclude tests: None
+    [main]    INFO    running on Python 3.12.9
+    Run started:2026-12-11 23:15:40.679015
+    
     Test results:
         No issues identified.
-
+    
     Code scanned:
         Total lines of code: 539
         Total lines skipped (#nosec): 0
         Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
-
+    
     Run metrics:
         Total issues (by severity):
-                Undefined: 0
-                Low: 0
-                Medium: 0
-                High: 0
+            Undefined: 0
+            Low: 0
+            Medium: 0
+            High: 0
         Total issues (by confidence):
-                Undefined: 0
-                Low: 0
-                Medium: 0
-                High: 0
+            Undefined: 0
+            Low: 0
+            Medium: 0
+            High: 0
     Files skipped (0):
 
 Код завершения: **0**.
@@ -78,33 +78,33 @@ Python 3.12.9, JDK 25. Домашние пути сокращены.
 ## 6б. Bandit · tests
 
     $ bandit -r tests -c bandit-tests.yaml
-    [main]      INFO    profile include tests: None
-    [main]      INFO    profile exclude tests: None
-    [main]      INFO    cli include tests: None
-    [main]      INFO    cli exclude tests: None
-    [main]      INFO    using config: bandit-tests.yaml
-    [main]      INFO    running on Python 3.12.9
-    Run started:2026-12-09 17:59:17.336704
-
+    [main]    INFO    profile include tests: None
+    [main]    INFO    profile exclude tests: None
+    [main]    INFO    cli include tests: None
+    [main]    INFO    cli exclude tests: None
+    [main]    INFO    using config: bandit-tests.yaml
+    [main]    INFO    running on Python 3.12.9
+    Run started:2026-12-11 23:15:40.785115
+    
     Test results:
         No issues identified.
-
+    
     Code scanned:
-        Total lines of code: 938
+        Total lines of code: 936
         Total lines skipped (#nosec): 0
         Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 6
-
+    
     Run metrics:
         Total issues (by severity):
-                Undefined: 0
-                Low: 0
-                Medium: 0
-                High: 0
+            Undefined: 0
+            Low: 0
+            Medium: 0
+            High: 0
         Total issues (by confidence):
-                Undefined: 0
-                Low: 0
-                Medium: 0
-                High: 0
+            Undefined: 0
+            Low: 0
+            Medium: 0
+            High: 0
     Files skipped (0):
 
 Код завершения: **0**.
@@ -114,7 +114,7 @@ Python 3.12.9, JDK 25. Домашние пути сокращены.
     $ .venv/bin/python -m pytest -q
     ........................................................................ [ 96%]
     ...                                                                      [100%]
-    75 passed in 5.53s
+    75 passed in 5.58s
 
 Код завершения: **0**.
 

@@ -8,7 +8,7 @@ from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.OperationResponse import OperationResponse
 
 
-# Это значение используется только в моках, реальные учётные данные не нужны.
+# Тестовый пароль для моков, не реальный секрет.
 SAMPLE_PASSWORD = "somePassword"  # nosec B105
 
 class TestServerlessAccountManagerAuth:

@@ -47,7 +47,7 @@ def run_checks(project: Path, report: Path, baseline: bool) -> int:
     title = "Исходный проект" if baseline else "Проверка проекта"
     first_failure = 0
     env = os.environ.copy()
-    # Выбор интерпретатора однозначно задаёт и каталог консольных инструментов.
+    # Добавляем каталог текущего Python в PATH, чтобы запускались анализаторы из этого же venv.
     env["PATH"] = os.pathsep.join(
         (str(Path(sys.executable).parent), env.get("PATH", os.defpath))
     )
@@ -60,8 +60,13 @@ def run_checks(project: Path, report: Path, baseline: bool) -> int:
             print(f"\n{name}\n$ {command}", flush=True)
             try:
                 result = subprocess.run(
-                    args, cwd=project, env=env, stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT, text=True, errors="replace",
+                    args,
+                    cwd=project,
+                    env=env,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    errors="replace",
                 )
                 code, output = result.returncode, result.stdout
             except OSError as exc:
@@ -84,7 +89,9 @@ def run_checks(project: Path, report: Path, baseline: bool) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--baseline", type=Path, metavar="КАТАЛОГ",
+        "--baseline",
+        type=Path,
+        metavar="КАТАЛОГ",
         help="проверить исходный проект целиком, сохранив диагностику всех шагов",
     )
     parser.add_argument("--report", type=Path, help="путь для Markdown-отчёта")
